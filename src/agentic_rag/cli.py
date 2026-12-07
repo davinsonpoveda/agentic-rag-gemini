@@ -1,6 +1,8 @@
 import argparse
 import logging
 
+from google.genai import errors
+
 from agentic_rag.config import get_settings
 from agentic_rag.errors import AgenticRAGError
 from agentic_rag.service import AgentService
@@ -28,6 +30,9 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  - {step}")
     except AgenticRAGError as exc:
         print(f"error: {exc}")
+        return 1
+    except errors.APIError as exc:
+        print(f"Gemini API error {exc.code}: {exc.message}")
         return 1
     return 0
 

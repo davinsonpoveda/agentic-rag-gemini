@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     google_cloud_project: str | None = None
     google_cloud_location: str = "us-central1"
 
-    generation_model: str = "gemini-2.5-flash"
+    generation_model: str = "gemini-3.5-flash-lite"
     embedding_model: str = "gemini-embedding-001"
     embedding_dimensions: int = 768
 

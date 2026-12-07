@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
+from google.genai import errors
 
 from agentic_rag import __version__
 from agentic_rag.api.schemas import (
@@ -38,6 +39,12 @@ def create_app(service: AgentService | None = None) -> FastAPI:
     @app.exception_handler(ConfigurationError)
     async def configuration_error(_: Request, exc: ConfigurationError):
         return JSONResponse(status_code=503, content={"detail": str(exc)})
+
+    @app.exception_handler(errors.APIError)
+    async def upstream_error(_: Request, exc: errors.APIError):
+        return JSONResponse(
+            status_code=502, content={"detail": f"Gemini API error {exc.code}: {exc.message}"}
+        )
 
     @app.get("/health", response_model=HealthResponse)
     def health(svc: AgentService = Depends(get_service)):

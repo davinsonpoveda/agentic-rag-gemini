@@ -130,7 +130,7 @@ data/docs/       sample knowledge base
 | --- | --- | --- |
 | `GOOGLE_API_KEY` | – | Gemini Developer API key (free tier) |
 | `GOOGLE_GENAI_USE_VERTEXAI` | `false` | Use Vertex AI instead |
-| `GENERATION_MODEL` | `gemini-2.5-flash` | Model used for routing, grading and answers |
+| `GENERATION_MODEL` | `gemini-3.5-flash-lite` | Model used for routing, grading and answers |
 | `EMBEDDING_MODEL` | `gemini-embedding-001` | Embedding model |
 | `EMBEDDING_DIMENSIONS` | `768` | Output dimensionality of the embeddings |
 | `CHUNK_SIZE` / `CHUNK_OVERLAP` | `800` / `120` | Chunking in characters |
